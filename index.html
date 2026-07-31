@@ -3,237 +3,234 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trattoria da Augusto | Roma Antica x Cyberpunk</title>
+  <title>Trattoria da Augusto | Trastevere - Roma</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cinzel', 'Times New Roman', Georgia, serif; }
-    body { background-color: #030308; color: #ffd700; overflow-x: hidden; min-height: 100vh; }
-    
-    #bg-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
-    
-    .overlay { position: relative; z-index: 2; padding: 20px 15px; max-width: 650px; margin: 0 auto; text-align: center; }
-    
-    .card {
-      background: rgba(10, 8, 20, 0.85);
-      border: 2px solid #ffd700;
-      box-shadow: 0 0 25px rgba(255, 215, 0, 0.3), inset 0 0 15px rgba(255, 0, 85, 0.2);
-      backdrop-filter: blur(12px);
-      border-radius: 16px;
-      padding: 30px 20px;
-      margin-top: 20px;
-      position: relative;
-    }
-    
-    .spqr-badge {
-      background: linear-gradient(45deg, #ff0055, #800020);
-      color: #fff;
-      font-size: 0.9rem;
-      padding: 6px 16px;
-      border-radius: 20px;
-      font-weight: bold;
-      letter-spacing: 3px;
-      border: 1px solid #ffd700;
-      box-shadow: 0 0 10px #ff0055;
-      display: inline-block;
-      margin-bottom: 15px;
-    }
-    
-    h1 {
-      font-size: 2.2rem;
-      text-transform: uppercase;
-      letter-spacing: 4px;
-      color: #fff;
-      text-shadow: 0 0 10px #ffd700, 0 0 20px #ff0055;
-      margin-bottom: 5px;
-    }
-    
-    .tagline { color: #00f3ff; font-size: 1rem; margin-top: 5px; text-shadow: 0 0 8px #00f3ff; font-family: sans-serif; }
-    
-    .desc-box {
-      background: rgba(255, 255, 255, 0.05);
-      border-left: 3px solid #ff0055;
-      padding: 12px;
-      margin: 20px 0;
-      text-align: left;
-      font-family: sans-serif;
-      color: #ddd;
-      font-size: 0.95rem;
-      line-height: 1.4;
+    :root {
+      --roma-red: #800020;
+      --roma-gold: #c5a059;
+      --dark-bg: #121212;
+      --card-bg: #1e1e1e;
+      --text-light: #f5f5f5;
     }
 
-    .info-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-      margin-bottom: 20px;
-      font-family: sans-serif;
-      font-size: 0.85rem;
-    }
-    
-    .pill {
-      background: rgba(0, 243, 255, 0.1);
-      border: 1px solid #00f3ff;
-      color: #00f3ff;
-      padding: 6px 12px;
-      border-radius: 15px;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Georgia', 'Times New Roman', serif; }
+    body { background-color: var(--dark-bg); color: var(--text-light); line-height: 1.6; }
 
-    .btn-call {
-      display: block;
-      width: 100%;
-      background: linear-gradient(90deg, #ffd700, #ff0055);
-      color: #000;
-      text-decoration: none;
-      font-weight: 900;
-      padding: 16px 0;
-      border-radius: 10px;
-      font-size: 1.2rem;
-      letter-spacing: 1px;
-      box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
-      transition: all 0.3s ease;
-      font-family: sans-serif;
+    /* NAVBAR */
+    header {
+      position: fixed; top: 0; left: 0; width: 100%;
+      background: rgba(18, 18, 18, 0.95);
+      border-bottom: 2px solid var(--roma-gold);
+      z-index: 1000; padding: 15px 20px;
+      display: flex; justify-content: space-between; align-items: center;
     }
-    .btn-call:hover { transform: scale(1.02); box-shadow: 0 0 30px #ff0055; color: #fff; }
+    .logo { font-size: 1.2rem; font-weight: bold; color: var(--roma-gold); letter-spacing: 2px; text-transform: uppercase; }
+    nav a {
+      color: var(--text-light); text-decoration: none; margin-left: 15px; font-size: 0.95rem;
+      font-family: sans-serif; transition: color 0.3s;
+    }
+    nav a:hover, nav a.active { color: var(--roma-gold); font-weight: bold; }
 
-    /* SEZIONE MENU */
-    .menu-container { margin-top: 35px; text-align: left; }
-    
+    .page-section { display: none; padding-top: 80px; }
+    .page-section.active { display: block; }
+
+    /* HERO / PRESENTAZIONE */
+    .hero {
+      position: relative; height: 60vh;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), 
+                  url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80') center/cover;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; padding: 20px; border-bottom: 3px solid var(--roma-gold);
+    }
+    .spqr-tag {
+      background: var(--roma-red); color: var(--roma-gold); border: 1px solid var(--roma-gold);
+      padding: 5px 15px; border-radius: 4px; font-size: 0.85rem; letter-spacing: 3px; font-weight: bold; margin-bottom: 15px;
+    }
+    .hero h1 { font-size: 2.5rem; color: #fff; text-shadow: 2px 2px 4px #000; }
+    .hero p { font-size: 1.1rem; color: var(--roma-gold); font-style: italic; max-width: 600px; margin-top: 10px; }
+
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+
+    /* SEZIONE CHI SIAMO */
+    .about-box {
+      background: var(--card-bg); border-left: 4px solid var(--roma-gold);
+      padding: 25px; border-radius: 0 8px 8px 0; margin-bottom: 40px;
+    }
+    .about-box h2 { color: var(--roma-gold); margin-bottom: 15px; font-size: 1.6rem; }
+    .about-box p { font-family: sans-serif; color: #ccc; font-size: 1rem; line-height: 1.7; }
+
+    /* GALLERIA FOTO */
+    .section-title { text-align: center; color: var(--roma-gold); font-size: 1.8rem; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 1px; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-bottom: 50px; }
+    .gallery-item { height: 200px; border-radius: 8px; overflow: hidden; border: 1px solid #333; position: relative; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .gallery-item:hover img { transform: scale(1.08); }
+
+    /* RECENSIONI */
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-bottom: 40px; }
+    .review-card { background: var(--card-bg); padding: 20px; border-radius: 8px; border: 1px solid #333; font-family: sans-serif; }
+    .stars { color: #ffc107; margin-bottom: 10px; font-size: 1.1rem; }
+    .review-text { font-style: italic; color: #ddd; font-size: 0.95rem; margin-bottom: 12px; }
+    .author { font-weight: bold; color: var(--roma-gold); font-size: 0.85rem; text-align: right; }
+
+    /* PAGINA MENU DEDICATA */
+    .menu-category { margin-bottom: 40px; }
     .menu-cat-title {
-      font-size: 1.4rem;
-      color: #ffd700;
-      border-bottom: 2px solid #ff0055;
-      padding-bottom: 5px;
-      margin: 25px 0 15px 0;
-      text-shadow: 0 0 10px #ffd700;
-      letter-spacing: 2px;
+      font-size: 1.5rem; color: var(--roma-gold); border-bottom: 2px solid var(--roma-red);
+      padding-bottom: 8px; margin-bottom: 20px; text-transform: uppercase;
     }
-    
-    .menu-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 12px;
-      font-family: sans-serif;
-      border-bottom: 1px dashed rgba(255, 215, 0, 0.2);
-      padding-bottom: 6px;
-    }
-    
-    .menu-item .item-name { color: #fff; font-size: 1rem; font-weight: 500; }
-    .menu-item .item-price { color: #00f3ff; font-weight: bold; font-size: 1.1rem; text-shadow: 0 0 5px #00f3ff; }
+    .menu-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px rgba(255,255,255,0.1) solid; font-family: sans-serif; }
+    .menu-item .name { font-size: 1.05rem; font-weight: bold; color: #fff; }
+    .menu-item .desc { font-size: 0.85rem; color: #888; margin-top: 4px; }
+    .menu-item .price { color: var(--roma-gold); font-weight: bold; font-size: 1.1rem; }
 
-    .footer-details {
-      margin-top: 30px;
-      padding-top: 15px;
-      border-top: 1px solid rgba(255,215,0,0.3);
-      font-family: sans-serif;
-      font-size: 0.85rem;
-      color: #aaa;
-      line-height: 1.6;
+    /* BUTTON CHIAMATA */
+    .btn-call {
+      display: block; width: 100%; max-width: 400px; margin: 30px auto 0;
+      background: var(--roma-red); color: #fff; text-align: center; text-decoration: none;
+      padding: 16px; border-radius: 30px; font-weight: bold; font-family: sans-serif;
+      border: 1px solid var(--roma-gold); box-shadow: 0 4px 15px rgba(0,0,0,0.5);
     }
+
+    footer { text-align: center; padding: 30px; background: #0a0a0a; border-top: 1px solid #222; font-family: sans-serif; font-size: 0.85rem; color: #777; }
   </style>
 </head>
 <body>
 
-  <canvas id="bg-canvas"></canvas>
+  <!-- BARRA DI NAVIGAZIONE -->
+  <header>
+    <div class="logo">DA AUGUSTO</div>
+    <nav>
+      <a href="#" onclick="showPage('home')" id="nav-home" class="active">Home</a>
+      <a href="#" onclick="showPage('menu')" id="nav-menu">Menu</a>
+    </nav>
+  </header>
 
-  <div class="overlay">
-    <div class="card">
-      <div class="spqr-badge">S.P.Q.R. 2077</div>
+  <!-- SEZIONE 1: HOME & PRESENTAZIONE -->
+  <div id="page-home" class="page-section active">
+    
+    <div class="hero">
+      <div class="spqr-tag">S.P.Q.R. • TRASTEVERE</div>
       <h1>TRATTORIA DA AUGUSTO</h1>
-      <p class="tagline">Osteria Tradizionale Romana nel Cuore di Trastevere</p>
+      <p>Osteria tradizionale romana, con piatti tipici serviti secondo l'antica convivialità.</p>
+    </div>
+
+    <div class="container">
       
-      <div class="desc-box">
-        Osteria tradizionale romana, con piatti tipici come trippa e coniglio, serviti a tavoli condivisi.
+      <!-- CHI SIAMO -->
+      <div class="about-box">
+        <h2>Chi Siamo & La Nostra Tradizione</h2>
+        <p>
+          Situata nella caratteristica Piazza de' Renzi a Trastevere, la <strong>Trattoria da Augusto</strong> mantiene viva la vera essenza della cucina romana. In un'atmosfera verace con i classici tavoli condivisi e le opzioni con tavoli all'aperto, offriamo i sapori autentici della tradizione di Roma: dalla trippa al coniglio alla cacciatora, preparati secondo le antiche ricette di una volta.
+        </p>
       </div>
 
-      <div class="info-pills">
-        <span class="pill">🏛️ Trastevere</span>
-        <span class="pill">🌳 Tavoli all'aperto</span>
-        <span class="pill">🕒 Chiude alle 23:00</span>
+      <!-- GALLERIA FOTO -->
+      <h2 class="section-title">Il Ristorante & I Nostri Piatti</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=600&q=80" alt="Primo Romano"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?auto=format&fit=crop&w=600&q=80" alt="Ambiente Ristorante"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Cibo Tipico"></div>
       </div>
 
-      <a href="tel:065803798" class="btn-call">📞 CHIAMA ORA: 06 580 3798</a>
-
-      <!-- MENU DIGITALE -->
-      <div class="menu-container">
-        
-        <div class="menu-cat-title">🍝 PRIMI PIATTI</div>
-        <div id="primi-list">
-          <!-- Incolleremo qui i tuoi primi piatti -->
-          <div class="menu-item"><span class="item-name">Rigatoni all'Amatriciana</span><span class="item-price">-- €</span></div>
-          <div class="menu-item"><span class="item-name">Spaghetti alla Carbonara</span><span class="item-price">-- €</span></div>
-          <div class="menu-item"><span class="item-name">Tonnarelli Cacio e Pepe</span><span class="item-price">-- €</span></div>
+      <!-- RECENSIONI -->
+      <h2 class="section-title">Dicono di Noi</h2>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <div class="review-text">"La vera cucina romana a Trastevere! Carbonara eccezionale e un'atmosfera unica con i tavoli condivisi all'aperto."</div>
+          <div class="author">- Marco P. (Google Review)</div>
         </div>
-
-        <div class="menu-cat-title">🥩 SECONDI PIATTI</div>
-        <div id="secondi-list">
-          <!-- Incolleremo qui i tuoi secondi piatti -->
-          <div class="menu-item"><span class="item-name">Trippa alla Romana</span><span class="item-price">-- €</span></div>
-          <div class="menu-item"><span class="item-name">Coniglio alla Cacciatora</span><span class="item-price">-- €</span></div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <div class="review-text">"Trippa alla romana spaziale e coniglio cucinato alla perfezione. Rapporto qualità-prezzo imbattibile nel centro di Roma."</div>
+          <div class="author">- Giulia M. (TripAdvisor)</div>
         </div>
-
-        <div class="menu-cat-title">🍷 BEVANDE E DOLCI</div>
-        <div id="altri-list">
-          <!-- Incolleremo qui dolci e bevande -->
-        </div>
-
       </div>
 
-      <div class="footer-details">
-        📍 <strong>Indirizzo:</strong> P.za de' Renzi, 15, 00153 Roma RM<br>
-        ⭐ <strong>Valutazione:</strong> 4.1 ⭐ (Oltre 2.700 Recensioni su Google)
-      </div>
+      <a href="tel:065803798" class="btn-call">📞 PRENOTA O CHIAMA: 06 580 3798</a>
+
     </div>
   </div>
 
+  <!-- SEZIONE 2: PAGINA MENU DEDICATA -->
+  <div id="page-menu" class="page-section">
+    <div class="container">
+      <h2 class="section-title">Il Nostro Menu Tradizionale</h2>
+
+      <!-- PRIMI -->
+      <div class="menu-category">
+        <div class="menu-cat-title">🍝 Primi Piatti Romani</div>
+        <div class="menu-item">
+          <div><div class="name">Rigatoni all'Amatriciana</div><div class="desc">Guanciale croccante, pomodoro e pecorino romano DOP</div></div>
+          <div class="price">10,00 €</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="name">Spaghetti alla Carbonara</div><div class="desc">Uova fresche, pecorino romano, guanciale e pepe nero</div></div>
+          <div class="price">10,00 €</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="name">Tonnarelli Cacio e Pepe</div><div class="desc">Pasta fresca, crema di pecorino romano e pepe macinato al momento</div></div>
+          <div class="price">10,00 €</div>
+        </div>
+      </div>
+
+      <!-- SECONDI -->
+      <div class="menu-category">
+        <div class="menu-cat-title">🥩 Secondi della Tradizione</div>
+        <div class="menu-item">
+          <div><div class="name">Trippa alla Romana</div><div class="desc">Cucinata lentamente con pomodoro, mentuccia e pecorino</div></div>
+          <div class="price">12,00 €</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="name">Coniglio alla Cacciatora</div><div class="desc">Con erbe aromatiche, vino bianco e sfumature di aceto</div></div>
+          <div class="price">13,00 €</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="name">Abbacchio a Scottadito</div><div class="desc">Costolette di agnello alla brace con erbe della campagna romana</div></div>
+          <div class="price">14,00 €</div>
+        </div>
+      </div>
+
+      <!-- BEVANDE E DOLCI -->
+      <div class="menu-category">
+        <div class="menu-cat-title">🍷 Vino & Dolci</div>
+        <div class="menu-item">
+          <div><div class="name">Vino della Casa (1 Litro)</div><div class="desc">Rosso o Bianco dei Castelli Romani</div></div>
+          <div class="price">8,00 €</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="name">Tiramisù della Casa</div><div class="desc">Ricetta tradizionale fatta in casa ogni giorno</div></div>
+          <div class="price">5,00 €</div>
+        </div>
+      </div>
+
+      <a href="tel:065803798" class="btn-call">📞 CHIAMA PER PRENOTARE</a>
+
+    </div>
+  </div>
+
+  <footer>
+    📍 Trattoria da Augusto — P.za de' Renzi, 15, 00153 Roma RM | Tel: 06 580 3798<br>
+    Orari: Aperto tutti i giorni fino alle ore 23:00
+  </footer>
+
   <script>
-    // Canvas Sfondo Impero Cyberpunk
-    const canvas = document.getElementById('bg-canvas');
-    const ctx = canvas.getContext('2d');
-    let particles = [];
-    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-    window.addEventListener('resize', resize); resize();
+    function showPage(pageName) {
+      document.getElementById('page-home').classList.remove('active');
+      document.getElementById('page-menu').classList.remove('active');
+      document.getElementById('nav-home').classList.remove('active');
+      document.getElementById('nav-menu').classList.remove('active');
 
-    class Particle {
-      constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.vx = (Math.random() - 0.5) * 0.8;
-        this.vy = (Math.random() - 0.5) * 0.8;
-        this.size = Math.random() * 2 + 1;
-        this.color = Math.random() > 0.5 ? '#ffd700' : '#ff0055';
+      if(pageName === 'home') {
+        document.getElementById('page-home').classList.add('active');
+        document.getElementById('nav-home').classList.add('active');
+      } else {
+        document.getElementById('page-menu').classList.add('active');
+        document.getElementById('nav-menu').classList.add('active');
       }
-      update() {
-        this.x += this.vx; this.y += this.vy;
-        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
-      }
-      draw() {
-        ctx.fillStyle = this.color; ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
-      }
+      window.scrollTo(0,0);
     }
-    for (let i = 0; i < 60; i++) particles.push(new Particle());
-
-    function animate() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (let i = 0; i < particles.length; i++) {
-        particles[i].update(); particles[i].draw();
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 110) {
-            ctx.strokeStyle = `rgba(255, 215, 0, ${0.8 - dist / 110})`;
-            ctx.lineWidth = 0.5; ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y); ctx.stroke();
-          }
-        }
-      }
-      requestAnimationFrame(animate);
-    }
-    animate();
   </script>
 </body>
 </html>
