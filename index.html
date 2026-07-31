@@ -24,10 +24,10 @@
       z-index: 1000; padding: 15px 20px;
       display: flex; justify-content: space-between; align-items: center;
     }
-    .logo { font-size: 1.2rem; font-weight: bold; color: var(--roma-gold); letter-spacing: 2px; text-transform: uppercase; }
+    .logo { font-size: 1.1rem; font-weight: bold; color: var(--roma-gold); letter-spacing: 2px; text-transform: uppercase; }
     nav a {
-      color: var(--text-light); text-decoration: none; margin-left: 15px; font-size: 0.95rem;
-      font-family: sans-serif; transition: color 0.3s;
+      color: var(--text-light); text-decoration: none; margin-left: 12px; font-size: 0.9rem;
+      font-family: sans-serif; transition: color 0.3s; cursor: pointer;
     }
     nav a:hover, nav a.active { color: var(--roma-gold); font-weight: bold; }
 
@@ -36,7 +36,7 @@
 
     /* HERO / PRESENTAZIONE */
     .hero {
-      position: relative; height: 60vh;
+      position: relative; height: 50vh;
       background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), 
                   url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80') center/cover;
       display: flex; flex-direction: column; justify-content: center; align-items: center;
@@ -46,23 +46,25 @@
       background: var(--roma-red); color: var(--roma-gold); border: 1px solid var(--roma-gold);
       padding: 5px 15px; border-radius: 4px; font-size: 0.85rem; letter-spacing: 3px; font-weight: bold; margin-bottom: 15px;
     }
-    .hero h1 { font-size: 2.5rem; color: #fff; text-shadow: 2px 2px 4px #000; }
-    .hero p { font-size: 1.1rem; color: var(--roma-gold); font-style: italic; max-width: 600px; margin-top: 10px; }
+    .hero h1 { font-size: 2.2rem; color: #fff; text-shadow: 2px 2px 4px #000; }
+    .hero p { font-size: 1rem; color: var(--roma-gold); font-style: italic; max-width: 600px; margin-top: 10px; }
 
     .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
 
-    /* SEZIONE CHI SIAMO */
+    /* CHI SIAMO */
     .about-box {
       background: var(--card-bg); border-left: 4px solid var(--roma-gold);
       padding: 25px; border-radius: 0 8px 8px 0; margin-bottom: 40px;
     }
-    .about-box h2 { color: var(--roma-gold); margin-bottom: 15px; font-size: 1.6rem; }
-    .about-box p { font-family: sans-serif; color: #ccc; font-size: 1rem; line-height: 1.7; }
+    .about-box h2 { color: var(--roma-gold); margin-bottom: 15px; font-size: 1.5rem; }
+    .about-box p { font-family: sans-serif; color: #ccc; font-size: 0.95rem; line-height: 1.7; }
+
+    /* TITOLI SEZIONE */
+    .section-title { text-align: center; color: var(--roma-gold); font-size: 1.8rem; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 1px; }
 
     /* GALLERIA FOTO */
-    .section-title { text-align: center; color: var(--roma-gold); font-size: 1.8rem; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 1px; }
-    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-bottom: 50px; }
-    .gallery-item { height: 200px; border-radius: 8px; overflow: hidden; border: 1px solid #333; position: relative; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px; margin-bottom: 50px; }
+    .gallery-item { height: 200px; border-radius: 8px; overflow: hidden; border: 1px solid #333; }
     .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
     .gallery-item:hover img { transform: scale(1.08); }
 
@@ -74,17 +76,24 @@
     .author { font-weight: bold; color: var(--roma-gold); font-size: 0.85rem; text-align: right; }
 
     /* PAGINA MENU DEDICATA */
-    .menu-category { margin-bottom: 40px; }
+    .menu-category { margin-bottom: 35px; background: var(--card-bg); padding: 20px; border-radius: 8px; border: 1px solid #222; }
     .menu-cat-title {
-      font-size: 1.5rem; color: var(--roma-gold); border-bottom: 2px solid var(--roma-red);
-      padding-bottom: 8px; margin-bottom: 20px; text-transform: uppercase;
+      font-size: 1.3rem; color: var(--roma-gold); border-bottom: 2px solid var(--roma-red);
+      padding-bottom: 8px; margin-bottom: 15px; text-transform: uppercase;
     }
-    .menu-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px rgba(255,255,255,0.1) solid; font-family: sans-serif; }
-    .menu-item .name { font-size: 1.05rem; font-weight: bold; color: #fff; }
-    .menu-item .desc { font-size: 0.85rem; color: #888; margin-top: 4px; }
-    .menu-item .price { color: var(--roma-gold); font-weight: bold; font-size: 1.1rem; }
+    .menu-item { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px rgba(255,255,255,0.08) solid; font-family: sans-serif; }
+    .menu-item .name { font-size: 0.95rem; font-weight: bold; color: #fff; }
+    .menu-item .desc { font-size: 0.8rem; color: #aaa; margin-top: 2px; }
+    .menu-item .price { color: var(--roma-gold); font-weight: bold; font-size: 1rem; text-align: right; min-width: 70px; }
 
-    /* BUTTON CHIAMATA */
+    /* SLIDE QR CODE */
+    .qr-box {
+      text-align: center; background: var(--card-bg); padding: 30px; border-radius: 12px;
+      border: 2px solid var(--roma-gold); max-width: 400px; margin: 0 auto;
+    }
+    .qr-box img { width: 220px; height: 220px; border-radius: 8px; border: 4px solid #fff; margin: 20px 0; }
+
+    /* BOTTONE CHIAMATA */
     .btn-call {
       display: block; width: 100%; max-width: 400px; margin: 30px auto 0;
       background: var(--roma-red); color: #fff; text-align: center; text-decoration: none;
@@ -92,27 +101,28 @@
       border: 1px solid var(--roma-gold); box-shadow: 0 4px 15px rgba(0,0,0,0.5);
     }
 
-    footer { text-align: center; padding: 30px; background: #0a0a0a; border-top: 1px solid #222; font-family: sans-serif; font-size: 0.85rem; color: #777; }
+    footer { text-align: center; padding: 30px; background: #0a0a0a; border-top: 1px solid #222; font-family: sans-serif; font-size: 0.85rem; color: #777; margin-top: 40px; }
   </style>
 </head>
 <body>
 
   <!-- BARRA DI NAVIGAZIONE -->
   <header>
-    <div class="logo">DA AUGUSTO</div>
+    <div class="logo">AUGUSTO DAL 1954</div>
     <nav>
-      <a href="#" onclick="showPage('home')" id="nav-home" class="active">Home</a>
-      <a href="#" onclick="showPage('menu')" id="nav-menu">Menu</a>
+      <a onclick="showPage('home')" id="nav-home" class="active">Home</a>
+      <a onclick="showPage('menu')" id="nav-menu">Menu</a>
+      <a onclick="showPage('qr')" id="nav-qr">QR Code</a>
     </nav>
   </header>
 
-  <!-- SEZIONE 1: HOME & PRESENTAZIONE -->
+  <!-- SLIDE 1: HOME & PRESENTAZIONE -->
   <div id="page-home" class="page-section active">
     
     <div class="hero">
       <div class="spqr-tag">S.P.Q.R. • TRASTEVERE</div>
       <h1>TRATTORIA DA AUGUSTO</h1>
-      <p>Osteria tradizionale romana, con piatti tipici serviti secondo l'antica convivialità.</p>
+      <p>Tradizione Romana dal 1954. Piatti tipici serviti a tavoli condivisi nel cuore di Roma.</p>
     </div>
 
     <div class="container">
@@ -121,16 +131,16 @@
       <div class="about-box">
         <h2>Chi Siamo & La Nostra Tradizione</h2>
         <p>
-          Situata nella caratteristica Piazza de' Renzi a Trastevere, la <strong>Trattoria da Augusto</strong> mantiene viva la vera essenza della cucina romana. In un'atmosfera verace con i classici tavoli condivisi e le opzioni con tavoli all'aperto, offriamo i sapori autentici della tradizione di Roma: dalla trippa al coniglio alla cacciatora, preparati secondo le antiche ricette di una volta.
+          Situata nella caratteristica Piazza de' Renzi a Trastevere, la <strong>Trattoria da Augusto</strong> dal 1954 mantiene viva la vera essenza della cucina romana. In un'atmosfera verace con i classici tavoli condivisi e tavoli all'aperto, offriamo i sapori autentici di Roma: dalla trippa al coniglio alla cacciatora, fino alle specialità del giorno.
         </p>
       </div>
 
       <!-- GALLERIA FOTO -->
-      <h2 class="section-title">Il Ristorante & I Nostri Piatti</h2>
+      <h2 class="section-title">Il Ristorante & I Piatti</h2>
       <div class="gallery-grid">
-        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=600&q=80" alt="Primo Romano"></div>
-        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?auto=format&fit=crop&w=600&q=80" alt="Ambiente Ristorante"></div>
-        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Cibo Tipico"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=600&q=80" alt="Cucina Romana"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?auto=format&fit=crop&w=600&q=80" alt="Locale Trastevere"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Piatti della Tradizione"></div>
       </div>
 
       <!-- RECENSIONI -->
@@ -143,66 +153,83 @@
         </div>
         <div class="review-card">
           <div class="stars">★★★★★</div>
-          <div class="review-text">"Trippa alla romana spaziale e coniglio cucinato alla perfezione. Rapporto qualità-prezzo imbattibile nel centro di Roma."</div>
+          <div class="review-text">"Trippa alla romana e coniglio cucinati alla perfezione. Rapporto qualità-prezzo imbattibile nel centro di Roma."</div>
           <div class="author">- Giulia M. (TripAdvisor)</div>
         </div>
       </div>
 
-      <a href="tel:065803798" class="btn-call">📞 PRENOTA O CHIAMA: 06 580 3798</a>
+      <a href="tel:065803798" class="btn-call">📞 CHIAMA ORA: 06 580 3798</a>
 
     </div>
   </div>
 
-  <!-- SEZIONE 2: PAGINA MENU DEDICATA -->
+  <!-- SLIDE 2: PAGINA MENU COMPLETO REALE -->
   <div id="page-menu" class="page-section">
     <div class="container">
-      <h2 class="section-title">Il Nostro Menu Tradizionale</h2>
+      <h2 class="section-title">Menu Tradizionale</h2>
 
-      <!-- PRIMI -->
+      <!-- PRIMI PIATTI -->
       <div class="menu-category">
-        <div class="menu-cat-title">🍝 Primi Piatti Romani</div>
-        <div class="menu-item">
-          <div><div class="name">Rigatoni all'Amatriciana</div><div class="desc">Guanciale croccante, pomodoro e pecorino romano DOP</div></div>
-          <div class="price">10,00 €</div>
-        </div>
-        <div class="menu-item">
-          <div><div class="name">Spaghetti alla Carbonara</div><div class="desc">Uova fresche, pecorino romano, guanciale e pepe nero</div></div>
-          <div class="price">10,00 €</div>
-        </div>
-        <div class="menu-item">
-          <div><div class="name">Tonnarelli Cacio e Pepe</div><div class="desc">Pasta fresca, crema di pecorino romano e pepe macinato al momento</div></div>
-          <div class="price">10,00 €</div>
-        </div>
+        <div class="menu-cat-title">🍝 PRIMI PIATTI</div>
+        <div class="menu-item"><div><div class="name">Consommè</div></div><div class="price">€ 4,00</div></div>
+        <div class="menu-item"><div><div class="name">Stracciatella</div></div><div class="price">€ 6,00</div></div>
+        <div class="menu-item"><div><div class="name">Minestra del giorno</div><div class="desc">Lenticchie / Verdure / Fagioli / Ceci</div></div><div class="price">€ 10,00</div></div>
+        <div class="menu-item"><div><div class="name">Rigatoni all'Amatriciana</div><div class="desc">Sugo di carne, cacio e pepe, pomodoro e basilico</div></div><div class="price">€ 10,00</div></div>
+        <div class="menu-item"><div><div class="name">Ravioli Ricotta e Spinaci</div></div><div class="price">€ 12,00</div></div>
+        <div class="menu-item"><div><div class="name">Gnocchi di Giovedì</div></div><div class="price">€ 12,00</div></div>
+        <div class="menu-item"><div><div class="name">Lasagna di Domenica</div></div><div class="price">€ 12,00</div></div>
+        <div class="menu-item"><div><div class="name">Rigatoni con Pajata di Martedì</div></div><div class="price">€ 14,00</div></div>
+        <div class="menu-item"><div><div class="desc">Mezza porzione Primi</div></div><div class="price">€ 7,00</div></div>
       </div>
 
-      <!-- SECONDI -->
+      <!-- SECONDI PIATTI -->
       <div class="menu-category">
-        <div class="menu-cat-title">🥩 Secondi della Tradizione</div>
-        <div class="menu-item">
-          <div><div class="name">Trippa alla Romana</div><div class="desc">Cucinata lentamente con pomodoro, mentuccia e pecorino</div></div>
-          <div class="price">12,00 €</div>
-        </div>
-        <div class="menu-item">
-          <div><div class="name">Coniglio alla Cacciatora</div><div class="desc">Con erbe aromatiche, vino bianco e sfumature di aceto</div></div>
-          <div class="price">13,00 €</div>
-        </div>
-        <div class="menu-item">
-          <div><div class="name">Abbacchio a Scottadito</div><div class="desc">Costolette di agnello alla brace con erbe della campagna romana</div></div>
-          <div class="price">14,00 €</div>
-        </div>
+        <div class="menu-cat-title">🥩 SECONDI PIATTI</div>
+        <div class="menu-item"><div><div class="name">Brasato di Vitella</div></div><div class="price">€ 13,00</div></div>
+        <div class="menu-item"><div><div class="name">Straccetti di Manzo con Rughetta</div></div><div class="price">€ 12,00</div></div>
+        <div class="menu-item"><div><div class="name">Agnello alla Cacciatora</div></div><div class="price">€ 13,00</div></div>
+        <div class="menu-item"><div><div class="name">Arrosto di Maiale</div></div><div class="price">€ 12,00</div></div>
+        <div class="menu-item"><div><div class="name">Coniglio alla Cacciatora</div></div><div class="price">€ 13,00</div></div>
+        <div class="menu-item"><div><div class="name">Pollo alla Romana</div></div><div class="price">€ 12,00</div></div>
+        <div class="menu-item"><div><div class="name">Pollo Arrosto (1/4)</div></div><div class="price">€ 7,00</div></div>
+        <div class="menu-item"><div><div class="name">Pollo Arrosto con Patate</div></div><div class="price">€ 10,00</div></div>
+        <div class="menu-item"><div><div class="name">Spezzatino al Sugo</div></div><div class="price">€ 12,00</div></div>
+        <div class="menu-item"><div><div class="name">Spezzatino con Piselli (Sabato)</div></div><div class="price">€ 13,00</div></div>
+        <div class="menu-item"><div><div class="name">Involtini al Sugo (1)</div></div><div class="price">€ 6,00</div></div>
+        <div class="menu-item"><div><div class="name">Salsicce al Sugo (1)</div></div><div class="price">€ 5,00</div></div>
+        <div class="menu-item"><div><div class="name">Bollito di Manzo</div></div><div class="price">€ 12,00</div></div>
+        <div class="menu-item"><div><div class="name">Calamari con Piselli (Martedì)</div></div><div class="price">€ 13,00</div></div>
+        <div class="menu-item"><div><div class="name">Baccalà alla Livornese (Venerdì)</div></div><div class="price">€ 13,00</div></div>
+        <div class="menu-item"><div><div class="name">Lenticchie con Salsiccia (Lunedì)</div></div><div class="price">€ 10,00</div></div>
+        <div class="menu-item"><div><div class="name">Fagioli con Salsiccia (Mercoledì)</div></div><div class="price">€ 10,00</div></div>
+        <div class="menu-item"><div><div class="name">Spezzatino con Cipolle (Mercoledì)</div></div><div class="price">€ 13,00</div></div>
+        <div class="menu-item"><div><div class="name">Trippa alla Romana (Sabato)</div></div><div class="price">€ 12,00</div></div>
+        <div class="menu-item"><div><div class="name">Ossobuco con Piselli (Giovedì)</div></div><div class="price">€ 13,00</div></div>
+        <div class="menu-item"><div><div class="name">Pajata (Martedì)</div></div><div class="price">€ 12,00</div></div>
+        <div class="menu-item"><div><div class="name">Caprese (Pomodoro e Mozzarella)</div></div><div class="price">€ 9,00</div></div>
       </div>
 
-      <!-- BEVANDE E DOLCI -->
+      <!-- CONTORNI E FORMAGGI -->
       <div class="menu-category">
-        <div class="menu-cat-title">🍷 Vino & Dolci</div>
-        <div class="menu-item">
-          <div><div class="name">Vino della Casa (1 Litro)</div><div class="desc">Rosso o Bianco dei Castelli Romani</div></div>
-          <div class="price">8,00 €</div>
-        </div>
-        <div class="menu-item">
-          <div><div class="name">Tiramisù della Casa</div><div class="desc">Ricetta tradizionale fatta in casa ogni giorno</div></div>
-          <div class="price">5,00 €</div>
-        </div>
+        <div class="menu-cat-title">🥗 CONTORNI & FORMAGGI</div>
+        <div class="menu-item"><div><div class="name">Verdura Cotta di Stagione / Insalata Verde / Mista</div></div><div class="price">€ 6,00</div></div>
+        <div class="menu-item"><div><div class="name">Pomodori</div></div><div class="price">€ 5,00</div></div>
+        <div class="menu-item"><div><div class="name">Patate al Forno / Lenticchie e Fagioli in Umido</div></div><div class="price">€ 6,00</div></div>
+        <div class="menu-item"><div><div class="name">Puntarelle / Carciofi (1 pc)</div></div><div class="price">€ 6,00</div></div>
+        <div class="menu-item"><div><div class="name">Formaggi Misti</div></div><div class="price">€ 5,00</div></div>
+      </div>
+
+      <!-- DOLCI E BEVANDE -->
+      <div class="menu-category">
+        <div class="menu-cat-title">🍰 DOLCI & BEVANDE</div>
+        <div class="menu-item"><div><div class="name">Torte di Nonna Leda</div></div><div class="price">€ 6,00</div></div>
+        <div class="menu-item"><div><div class="name">Cestino di Pane (a persona)</div></div><div class="price">€ 1,00</div></div>
+        <div class="menu-item"><div><div class="name">Vino della Casa (1 Litro)</div></div><div class="price">€ 10,00</div></div>
+        <div class="menu-item"><div><div class="name">Vino della Casa (1/2 L: € 6,00 | 1/4 L: € 3,00)</div></div><div class="price">€ 3,00 - 6,00</div></div>
+        <div class="menu-item"><div><div class="name">Vino in Bottiglia</div></div><div class="price">€ 20,00</div></div>
+        <div class="menu-item"><div><div class="name">Acqua (Grande € 3,00 | Piccola € 2,00)</div></div><div class="price">€ 2,00 - 3,00</div></div>
+        <div class="menu-item"><div><div class="name">Birra (66 cl € 5,00 | 33 cl € 3,00)</div></div><div class="price">€ 3,00 - 5,00</div></div>
+        <div class="menu-item"><div><div class="name">Coca-Cola / Gassosa</div></div><div class="price">€ 3,00</div></div>
       </div>
 
       <a href="tel:065803798" class="btn-call">📞 CHIAMA PER PRENOTARE</a>
@@ -210,24 +237,45 @@
     </div>
   </div>
 
+  <!-- SLIDE 3: QR CODE -->
+  <div id="page-qr" class="page-section">
+    <div class="container">
+      <h2 class="section-title">Menu Digitale QR Code</h2>
+      <div class="qr-box">
+        <p style="font-family: sans-serif; font-size: 0.95rem;">Scansiona questo QR Code con la fotocamera del tuo cellulare per consultare il menu direttamente al tavolo.</p>
+        <img id="qr-img" src="" alt="QR Code Menu">
+        <p style="color: var(--roma-gold); font-weight: bold; font-family: sans-serif;">Trattoria da Augusto</p>
+      </div>
+    </div>
+  </div>
+
   <footer>
     📍 Trattoria da Augusto — P.za de' Renzi, 15, 00153 Roma RM | Tel: 06 580 3798<br>
-    Orari: Aperto tutti i giorni fino alle ore 23:00
+    Orari: Pranzo 12:30 - 15:00 | Cena 19:30 - 22:30
   </footer>
 
   <script>
+    // Genera automaticamente il QR Code basato sull'URL corrente
+    document.getElementById('qr-img').src = 'https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=' + encodeURIComponent(window.location.href);
+
     function showPage(pageName) {
       document.getElementById('page-home').classList.remove('active');
       document.getElementById('page-menu').classList.remove('active');
+      document.getElementById('page-qr').classList.remove('active');
+      
       document.getElementById('nav-home').classList.remove('active');
       document.getElementById('nav-menu').classList.remove('active');
+      document.getElementById('nav-qr').classList.remove('active');
 
       if(pageName === 'home') {
         document.getElementById('page-home').classList.add('active');
         document.getElementById('nav-home').classList.add('active');
-      } else {
+      } else if(pageName === 'menu') {
         document.getElementById('page-menu').classList.add('active');
         document.getElementById('nav-menu').classList.add('active');
+      } else {
+        document.getElementById('page-qr').classList.add('active');
+        document.getElementById('nav-qr').classList.add('active');
       }
       window.scrollTo(0,0);
     }
